@@ -51,7 +51,7 @@ class Languages extends Translations {
           //name title
           "name": "Name",
           //lable name
-          "lable_name": "Your name",
+          "lable_name": "Your Name",
           //title password
           "pass_title": "Password",
           //subtitle pass

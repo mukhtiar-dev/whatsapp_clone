@@ -2,6 +2,7 @@
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -11,8 +12,8 @@ import 'package:whatsapp/controllers/message_controller.dart';
 import 'package:whatsapp/controllers/pdf_controller.dart';
 import 'package:whatsapp/controllers/video_controller.dart';
 import 'package:whatsapp/models/staticdata.dart';
-import 'package:whatsapp/view/pdf_screen.dart';
 import 'package:whatsapp/routes/app_routes.dart';
+import 'package:whatsapp/view/pdf_screen.dart';
 
 class ChatScreen extends StatefulWidget {
   final String? username;
@@ -218,50 +219,70 @@ class _ChatScreenState extends State<ChatScreen> {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
                     child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
+                      crossAxisAlignment:
+                          CrossAxisAlignment.end, // ✅ bottom align
                       children: [
                         Expanded(
                           child: Container(
-                            height: height * 0.06,
                             decoration: BoxDecoration(
+                              color: Colors
+                                  .white, // ✅ background color dena zaroori
                               borderRadius: BorderRadius.circular(30),
                               boxShadow: [
                                 BoxShadow(
                                   color: Colors.grey.shade300,
                                   offset: const Offset(0, 2),
+                                  blurRadius: 3,
                                 ),
                               ],
                             ),
-                            child: TextFormField(
+                            child: CupertinoTextField(
                               controller: _messageControoler.msgController,
-                              onFieldSubmitted: (value) async {
+
+                              // ✅ Enter press par message bhejna
+                              onSubmitted: (value) async {
                                 final textUrl =
                                     await _messageControoler.sendText();
                                 if (textUrl != null) {
                                   sendMessages(textUrl, "text");
                                 }
                               },
-                              decoration: InputDecoration(
-                                contentPadding: const EdgeInsets.symmetric(
-                                    horizontal: 16, vertical: 6),
-                                border: InputBorder.none,
-                                hintText: "input_msg".tr,
-                                suffixIcon: InkWell(
-                                  onTap: () {
-                                    bottomSheet();
-                                  },
-                                  child: const Icon(Icons.link),
+
+                              placeholder: "input_msg".tr,
+
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 10,
+                              ),
+
+                              minLines: 1,
+                              maxLines: 5, 
+                              expands: false,
+                              enableInteractiveSelection: true,
+
+                              suffix: GestureDetector(
+                                onTap: () {
+                                  bottomSheet();
+                                },
+                                child: const Padding(
+                                  padding: EdgeInsets.only(right: 8.0),
+                                  child: Icon(
+                                    Icons.link,
+                                    color: CupertinoColors.activeBlue,
+                                  ),
                                 ),
                               ),
                             ),
                           ),
                         ),
-                        const SizedBox(
-                            width: 8), // Fixed width instead of width * 0.02
+
+                        const SizedBox(width: 8),
+
+                        // ✅ Send / Mic Button
                         Obx(() {
                           return SizedBox(
-                            height: 40,
-                            width: 40,
+                            height: 45,
+                            width: 45,
                             child: GestureDetector(
                               onTap: _messageControoler.isMessageEmpty.value
                                   ? null
@@ -292,14 +313,13 @@ class _ChatScreenState extends State<ChatScreen> {
                                     }
                                   : null,
                               child: CircleAvatar(
+                                backgroundColor: Colors.green,
                                 child: Icon(
                                   _messageControoler.isMessageEmpty.value
                                       ? Icons.mic
                                       : Icons.send,
-                                  color: controller.isRecording.value
-                                      ? Colors.green
-                                      : Colors.white,
-                                  size: controller.isRecording.value ? 30 : 22,
+                                  color: Colors.white,
+                                  size: 22,
                                 ),
                               ),
                             ),

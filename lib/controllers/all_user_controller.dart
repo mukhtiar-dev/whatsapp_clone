@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:get/get.dart';
 import 'package:uuid/uuid.dart';
-import 'package:whatsapp/components/snackbar.dart';
+import 'package:whatsapp/widgets/snackbar.dart';
 import 'package:whatsapp/models/req_model.dart';
 import 'package:whatsapp/models/staticdata.dart';
 import 'package:whatsapp/models/user_model.dart';

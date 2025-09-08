@@ -8,8 +8,6 @@ class AppTheme {
       primaryColor: Colors.green,
       // 👉 Background jo har screen pe hota hai
       scaffoldBackgroundColor: Colors.white,
-      // 👉 Cards, dialogs, etc. ka background
-      backgroundColor: Colors.grey[200],
       // 👉 AppBar colors
       appBarTheme: const AppBarTheme(
           backgroundColor: Colors.white, foregroundColor: Colors.black),
@@ -23,7 +21,8 @@ class AppTheme {
           bodyMedium: TextStyle(color: Colors.black87),
           titleLarge: TextStyle(color: Colors.green)),
       // 👉 Icons ka color
-      iconTheme: const IconThemeData(color: Colors.green));
+      iconTheme: const IconThemeData(color: Colors.green),
+    backgroundColor: Colors.grey[200]);
 
   //Dark Theme
   static ThemeData darkTheme = ThemeData(
@@ -32,8 +31,6 @@ class AppTheme {
       primaryColor: Colors.green,
       // 👉 Dark background
       scaffoldBackgroundColor: Colors.black,
-      // 👉 Card/dialog background
-      backgroundColor: Colors.grey[900],
       // 👉 AppBar setup
       appBarTheme: const AppBarTheme(
           backgroundColor: Colors.black, foregroundColor: Colors.white),
@@ -50,5 +47,6 @@ class AppTheme {
           bodyMedium: TextStyle(color: Colors.white70),
           titleLarge: TextStyle(color: Colors.green)),
       // 👉 Icons setup
-      iconTheme: const IconThemeData(color: Colors.white));
+      iconTheme: const IconThemeData(color: Colors.white),
+     backgroundColor: Colors.grey[900]);
 }

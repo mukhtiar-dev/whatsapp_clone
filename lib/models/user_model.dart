@@ -6,11 +6,13 @@ class Usermodel {
   String? email;
   String? password;
   String? uid;
+  String? userProfileImg;
   Usermodel({
     this.name,
     this.email,
     this.password,
     this.uid,
+    this.userProfileImg,
   });
 
   Usermodel copyWith({
@@ -18,12 +20,14 @@ class Usermodel {
     String? email,
     String? password,
     String? uid,
+    String? userProfileImg,
   }) {
     return Usermodel(
       name: name ?? this.name,
       email: email ?? this.email,
       password: password ?? this.password,
       uid: uid ?? this.uid,
+      userProfileImg: userProfileImg ?? this.userProfileImg,
     );
   }
 
@@ -33,6 +37,7 @@ class Usermodel {
       'email': email,
       'password': password,
       'uid': uid,
+      'userProfileImg': userProfileImg,
     };
   }
 
@@ -42,6 +47,7 @@ class Usermodel {
       email: map['email'] != null ? map['email'] as String : null,
       password: map['password'] != null ? map['password'] as String : null,
       uid: map['uid'] != null ? map['uid'] as String : null,
+      userProfileImg: map['userProfileImg'] != null ? map['userProfileImg'] as String : null,
     );
   }
 
@@ -51,7 +57,7 @@ class Usermodel {
 
   @override
   String toString() {
-    return 'Usermodel(name: $name, email: $email, password: $password, uid: $uid)';
+    return 'Usermodel(name: $name, email: $email, password: $password, uid: $uid, userProfileImg: $userProfileImg)';
   }
 
   @override
@@ -62,7 +68,8 @@ class Usermodel {
       other.name == name &&
       other.email == email &&
       other.password == password &&
-      other.uid == uid;
+      other.uid == uid &&
+      other.userProfileImg == userProfileImg;
   }
 
   @override
@@ -70,6 +77,7 @@ class Usermodel {
     return name.hashCode ^
       email.hashCode ^
       password.hashCode ^
-      uid.hashCode;
+      uid.hashCode ^
+      userProfileImg.hashCode;
   }
 }

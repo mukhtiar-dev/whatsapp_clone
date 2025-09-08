@@ -164,8 +164,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:whatsapp/components/elevatedbutton.dart';
-import 'package:whatsapp/components/textfield.dart';
+import 'package:whatsapp/widgets/elevatedbutton.dart';
+import 'package:whatsapp/widgets/textfield.dart';
 import 'package:whatsapp/controllers/login_controller.dart';
 import 'package:whatsapp/routes/app_routes.dart';
 
@@ -285,13 +285,11 @@ class _LoginScreenState extends State<LoginScreen>
                       Mytextformfield(
                         textInputType: TextInputType.emailAddress,
                         hinttxt: "Email",
-                        labletxt: "Enter Email",
                         textEditingController: _loginController.emailcontroller,
                       ),
                       SizedBox(height: height * 0.03),
                       Mytextformfield(
                         hinttxt: "Password",
-                        labletxt: "Enter Password",
                         textEditingController: _loginController.passcontroller,
                       ),
                       SizedBox(height: height * 0.03),

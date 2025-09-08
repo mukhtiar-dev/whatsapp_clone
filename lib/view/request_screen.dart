@@ -2,10 +2,10 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:uuid/uuid.dart';
-import 'package:whatsapp/components/snackbar.dart';
 import 'package:whatsapp/models/friend_model.dart';
 import 'package:whatsapp/models/req_model.dart';
 import 'package:whatsapp/models/staticdata.dart';
+import 'package:whatsapp/widgets/snackbar.dart';
 
 class RequestScreen extends StatefulWidget {
   const RequestScreen({super.key});
@@ -66,6 +66,7 @@ class _RequestScreenState extends State<RequestScreen> {
                                 fiendId: allRequests[index].senderId,
                                 fiendName: allRequests[index].senderName,
                                 uid: freind1Id,
+                                userProfileImg: "",
                                 userId: allRequests[index].reciverId);
                             FirebaseFirestore.instance
                                 .collection("mukhtiarfriends")
@@ -76,6 +77,7 @@ class _RequestScreenState extends State<RequestScreen> {
                                 fiendId: allRequests[index].reciverId,
                                 fiendName: allRequests[index].reciverName,
                                 uid: freind2Id,
+                                userProfileImg: "",
                                 userId: allRequests[index].senderId);
                             FirebaseFirestore.instance
                                 .collection("mukhtiarfriends")

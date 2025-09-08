@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:whatsapp/components/elevatedbutton.dart';
-import 'package:whatsapp/components/textfield.dart';
+import 'package:whatsapp/widgets/elevatedbutton.dart';
+import 'package:whatsapp/widgets/textfield.dart';
 import 'package:whatsapp/controllers/signup_controller.dart';
 import 'package:whatsapp/routes/app_routes.dart';
 
@@ -115,8 +115,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ),
                 Mytextformfield(
                   textInputType: TextInputType.emailAddress,
-                  hinttxt: "name",
-                  labletxt: "Enter name",
+                  hinttxt: "Name",
                   textEditingController: _signUpController.namecontroller,
                 ),
                 SizedBox(
@@ -125,7 +124,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 Mytextformfield(
                   textInputType: TextInputType.emailAddress,
                   hinttxt: "Email",
-                  labletxt: "Enter Email",
                   textEditingController: _signUpController.emailcontroller,
                 ),
                 SizedBox(
@@ -133,7 +131,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ),
                 Mytextformfield(
                   hinttxt: "Password",
-                  labletxt: "Enter Password",
                   textEditingController: _signUpController.passcontroller,
                 ),
                 SizedBox(
@@ -159,7 +156,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           "Login",
                           style: TextStyle(
                               fontWeight: FontWeight.bold, fontSize: 17),
-                        ))
+                        )),
                   ],
                 )
               ],

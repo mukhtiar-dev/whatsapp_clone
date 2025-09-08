@@ -2,8 +2,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:whatsapp/components/elevatedbutton.dart';
-import 'package:whatsapp/components/textfield.dart';
+import 'package:whatsapp/widgets/elevatedbutton.dart';
+import 'package:whatsapp/widgets/textfield.dart';
 import 'package:whatsapp/controllers/name_controoler.dart';
 
 class UpdateNameScreen extends StatefulWidget {
@@ -36,7 +36,7 @@ class _UpdateNameScreenState extends State<UpdateNameScreen> {
               ),
               Mytextformfield(
                   hinttxt: "name".tr,
-                  labletxt: "lable_name".tr,
+                  // labletxt: "lable_name".tr,
                   textEditingController: _nameController.nameEditingController,
                   showCounter: true,
                   maxlenghth: 20),

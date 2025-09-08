@@ -6,11 +6,13 @@ class FriendModel {
   String? fiendId;
   String? userId;
   String? uid;
+  String? userProfileImg;
   FriendModel({
     this.fiendName,
     this.fiendId,
     this.userId,
     this.uid,
+    this.userProfileImg,
   });
 
   FriendModel copyWith({
@@ -18,12 +20,14 @@ class FriendModel {
     String? fiendId,
     String? userId,
     String? uid,
+    String? userProfileImg,
   }) {
     return FriendModel(
       fiendName: fiendName ?? this.fiendName,
       fiendId: fiendId ?? this.fiendId,
       userId: userId ?? this.userId,
       uid: uid ?? this.uid,
+      userProfileImg: userProfileImg ?? this.userProfileImg,
     );
   }
 
@@ -33,6 +37,7 @@ class FriendModel {
       'fiendId': fiendId,
       'userId': userId,
       'uid': uid,
+      'userProfileImg': userProfileImg,
     };
   }
 
@@ -42,6 +47,7 @@ class FriendModel {
       fiendId: map['fiendId'] != null ? map['fiendId'] as String : null,
       userId: map['userId'] != null ? map['userId'] as String : null,
       uid: map['uid'] != null ? map['uid'] as String : null,
+      userProfileImg: map['userProfileImg'] != null ? map['userProfileImg'] as String : null,
     );
   }
 
@@ -51,7 +57,7 @@ class FriendModel {
 
   @override
   String toString() {
-    return 'FriendModel(fiendName: $fiendName, fiendId: $fiendId, userId: $userId, uid: $uid)';
+    return 'FriendModel(fiendName: $fiendName, fiendId: $fiendId, userId: $userId, uid: $uid, userProfileImg: $userProfileImg)';
   }
 
   @override
@@ -62,7 +68,8 @@ class FriendModel {
       other.fiendName == fiendName &&
       other.fiendId == fiendId &&
       other.userId == userId &&
-      other.uid == uid;
+      other.uid == uid &&
+      other.userProfileImg == userProfileImg;
   }
 
   @override
@@ -70,6 +77,7 @@ class FriendModel {
     return fiendName.hashCode ^
       fiendId.hashCode ^
       userId.hashCode ^
-      uid.hashCode;
+      uid.hashCode ^
+      userProfileImg.hashCode;
   }
 }

@@ -2,7 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:whatsapp/components/snackbar.dart';
+import 'package:whatsapp/widgets/snackbar.dart';
 import 'package:whatsapp/models/staticdata.dart';
 import 'package:whatsapp/models/user_model.dart';
 import 'package:whatsapp/routes/app_routes.dart';

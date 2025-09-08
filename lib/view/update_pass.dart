@@ -2,8 +2,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:whatsapp/components/elevatedbutton.dart';
-import 'package:whatsapp/components/textfield.dart';
+import 'package:whatsapp/widgets/elevatedbutton.dart';
+import 'package:whatsapp/widgets/textfield.dart';
 import 'package:whatsapp/controllers/pass_controller.dart';
 
 class UpdatePasswordScreen extends StatefulWidget {
@@ -36,7 +36,7 @@ class _UpdatePasswordScreenState extends State<UpdatePasswordScreen> {
               ),
               Mytextformfield(
                 hinttxt: "pass".tr,
-                labletxt: "cur_pass_lable".tr,
+                // labletxt: "cur_pass_lable".tr,
                 textEditingController: _passwordController.oldPassController,
               ),
               const SizedBox(
@@ -44,7 +44,7 @@ class _UpdatePasswordScreenState extends State<UpdatePasswordScreen> {
               ),
               Mytextformfield(
                 hinttxt: "pass".tr,
-                labletxt: "new_pass_lable".tr,
+                // labletxt: "new_pass_lable".tr,
                 textEditingController: _passwordController.newPassController,
               ),
               const SizedBox(
@@ -52,7 +52,7 @@ class _UpdatePasswordScreenState extends State<UpdatePasswordScreen> {
               ),
               Mytextformfield(
                 hinttxt: "pass".tr,
-                labletxt: "conf_pass_lable".tr,
+                // labletxt: "conf_pass_lable".tr,
                 textEditingController:
                     _passwordController.confirmPassController,
               ),

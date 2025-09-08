@@ -2,7 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:uuid/uuid.dart';
-import 'package:whatsapp/components/snackbar.dart';
+import 'package:whatsapp/widgets/snackbar.dart';
 import 'package:whatsapp/models/user_model.dart';
 import 'package:whatsapp/routes/app_routes.dart';
 import 'package:whatsapp/auth_services.dart';
@@ -21,7 +21,7 @@ class SignUpController extends GetxController{
           email: emailcontroller.text,
           password: passcontroller.text,
           name: namecontroller.text,
-          uid: userId);
+          uid: userId,userProfileImg: "");
       await FirebaseFirestore.instance
           .collection("mukhtiarusers")
           .doc(userId)
